@@ -1,0 +1,35 @@
+#minhaDiv1 {
+  color: red;
+  border: 2px solid black;
+  margin: 10px;
+}
+
+#minhaDiv2 {
+  color: blue;
+  border: 2px solid orange;
+  margin: 10px;
+}
+
+#minhaDiv3 {
+  color: palevioletred;
+  border: 2px solid green;
+  margin: 10px;
+}
+
+#textoEx4 {
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid gray;
+}
+
+#textoEx5 {
+  font-weight: bold;
+  text-align: center;
+  border: 1px solid gray;
+}
+
+#textoEx6 {
+  font-weight: bold;
+  text-align: center;
+  border: 1px solid gray;
+}
