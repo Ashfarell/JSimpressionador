@@ -1,0 +1,28 @@
+//                  SHALLOW COPY  ==>REFERÊNCIA AO OBJETO ORIGINAL
+
+// objeto original
+const produto = {
+  nome: 'notebook',
+  preco: 15,
+  categoria: 'TI',
+};
+// console.log(produto);
+// Cópia do produto
+
+const produto2 = { ...produto }; //SPREAD OPERATOR ==>ALTERAÇÃO N/ MUDA ORIGINAL
+console.log(produto2);
+
+// Alterando cópia
+produto2.nome = 'calca'; //NÃO ALTERA ORIGINAL
+
+console.log(produto2);
+console.log(produto);
+
+//                      DEEP COPY  ==>CRIA NOVO OBJETO
+//copiar em formato de STRING
+const produto3 = JSON.stringify(produto);
+console.log(produto3);
+
+// Converter de volta para um novo OBJETO ==>INDEPENDENTE
+const produto4 = JSON.parse(JSON.stringify(produto));
+console.log(produto4);

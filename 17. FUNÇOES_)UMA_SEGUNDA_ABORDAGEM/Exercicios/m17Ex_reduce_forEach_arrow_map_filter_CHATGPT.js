@@ -663,27 +663,171 @@ console.log(resumoVendasNovembro(vendas12));
 console.log('FIM EX12------------------------------------------------------------------------------------------------------------');
 // EX13 — Resumo de vendas por vendedor
 // Sua missão é criar uma função chamada resumoPorVendedor(lista) que retorne um objeto agrupando o faturamento por vendedor.
-console.log('EX13 -           A) SOLUÇÃO COM FUNÇÃO/ FOR-----------------------------------------------------------');
+
 // Resultado esperado:
 // {
 //   Jean: 2400,
 //   Igor: 1300,
 //   Jade: 750
 // }
+console.log('EX13 -           A) SOLUÇÃO COM FUNÇÃO/ FOR-----------------------------------------------------------');
 // console.log('EX13 -           A) SOLUÇÃO COM FUNÇÃO/ FOR-----------------------------------------------------------')
-function resumoPorVendedor(lista) {
+function resumoPorVendedorA(lista) {
   let novoArray = [];
+  let vendedoresProcessados = []; //            P/ EVITAR REPETIR PUSH DE UM VENDEDOR JÁ EXISTENTE
 
+  // 1º  LOOP
   for (let i = 0; i < lista.length; i++) {
     let nome = lista[i].vendedor;
     let total = 0;
-    for (let j = 0; j < lista.length; j++) {
-      if (lista[j].vendedor === nome) {
-        total += lista[j].preco * lista[j].quantidade;
-        novoArray.push('Vendedor: ' + lista[j].vendedor + ' Total: ' + total);
+
+    // VERIFICA SE VENDEDOR JÁ EXITE; SE SIM ==> N/ FAZ NADA
+    if (vendedoresProcessados.includes(nome)) {
+    } else {
+      // 2º LOOP
+      for (let j = 0; j < lista.length; j++) {
+        if (lista[j].vendedor === nome) {
+          total += lista[j].preco * lista[j].quantidade;
+        }
       }
+      //PUSH FORA DO 2 FOR PARA N/ REPETIR OS NOMES
+
+      novoArray.push(`Nome: ${nome}, Total: ${total}`);
+      vendedoresProcessados.push(nome);
+    }
+  }
+  return novoArray;
+  // return vendedoresProcessados;
+}
+console.log(resumoPorVendedorA(vendas12));
+
+console.log(
+  'EX13 -           B) SOLUÇÃO COM FILTER + MAP + REDUCE  + CRIAR OBJETO-----------------------------------------------------------'
+);
+// console.log( 'EX13 -           B) SOLUÇÃO COM FILTER + MAP + REDUCE  + CRIAR OBJETO-----------------------------------------------------------');
+
+const resumoPorVendedorB = vendas12
+  .filter((p) => p.vendedor)
+  .map((p) => ({ nome: p.vendedor, total: p.preco * p.quantidade }))
+  .reduce((acc, item) => ({ ...acc, [item.nome]: (acc[item.nome] ?? 0) + item.total }), {}); //...acc ==>copia as propriedades existentes para um novo objeto.
+//                                                                                                      ({}) ==>cria novo objeto com ARROW FUNCTION
+//                                                                                                      [item.nome] → utiliza o nome do vendedor como nome da propriedade.
+//                                                                                                      acc[item.nome] ?? 0) + item.total → calcula o novo valor dessa propriedade.
+//                                                                                                      ?? Se o valor à esquerda for null ou undefined, utilize o valor à direita.
+//                                                                                                      Se o vendedor já existir, pega o valor que ele possui.
+//                                                                                                      Se ainda não existir, utiliza zero como valor inicial.
+
+console.log(resumoPorVendedorB);
+
+console.log('FIM EX13------------------------------------------------------------------------------------------------------------');
+// EX14 — Somar valores por categoria
+// Temos este array:
+// Queremos obter:
+// {
+//   Eletrônicos: 1250,
+//   Móveis: 1200
+// }
+const vendas14 = [
+  { produto: 'Monitor', categoria: 'Eletrônicos', valor: 900 },
+  { produto: 'Mouse', categoria: 'Eletrônicos', valor: 100 },
+  { produto: 'Cadeira', categoria: 'Móveis', valor: 700 },
+  { produto: 'Teclado', categoria: 'Eletrônicos', valor: 250 },
+  { produto: 'Mesa', categoria: 'Móveis', valor: 500 },
+];
+
+console.log('EX14 A)  --------------------------------------------------------------------------SOLUÇÃO COM FUNÇÃO + FOR + INCLUDES');
+// console.log('EX14 A)   --------------------------------------------------------------------------SOLUÇÃO COM FUNÇÃO + FOR + INCLUDES');
+function resumoPorCategoria(lista) {
+  let novoArray = [];
+  let catProcessadas = [];
+
+  //1º LOOP
+  for (let i = 0; i < lista.length; i++) {
+    let total = 0;
+    let cat = lista[i].categoria;
+
+    //Verificando se CATEGORIA já existe
+    if (catProcessadas.includes(cat)) {
+    } else {
+      // 2º LOOP
+      for (let j = 0; j < lista.length; j++) {
+        if (lista[j].categoria === cat) {
+          total += lista[j].valor;
+        }
+      }
+      novoArray.push(`${cat}: ${total}`);
+      catProcessadas.push(cat);
     }
   }
   return novoArray;
 }
-console.log(resumoPorVendedor(vendas12));
+console.log(resumoPorCategoria(vendas14));
+
+console.log(
+  'EX14 -           B) SOLUÇÃO COM FILTER + MAP + REDUCE  + CRIAR OBJETO-----------------------------------------------------------'
+);
+// console.log( 'EX14 -           B) SOLUÇÃO COM FILTER + MAP + REDUCE  + CRIAR OBJETO-----------------------------------------------------------');
+const resumoCat = vendas14
+  .filter((p) => p.categoria)
+  .map((p) => ({ categoria: p.categoria, valor: p.valor }))
+  .reduce((acc, item) => ({ ...acc, [item.categoria]: (acc[item.categoria] ?? 0) + item.valor }), {}); //{} cria objeto vazio
+//                                                                                              acc, ==>Copie todas as propriedades que já existem no acumulador para o novo objeto
+console.log(resumoCat);
+
+console.log('FIM EX14------------------------------------------------------------------------------------------------------------');
+
+// EX15 — Faturamento por vendedor
+// Imagine que temos este array:
+const vendas15 = [
+  { vendedor: 'Jean', produto: 'Monitor', preco: 900, quantidade: 2 },
+  { vendedor: 'Igor', produto: 'Mouse', preco: 100, quantidade: 5 },
+  { vendedor: 'Jade', produto: 'Teclado', preco: 250, quantidade: 3 },
+  { vendedor: 'Jean', produto: 'Headset', preco: 300, quantidade: 2 },
+  { vendedor: 'Igor', produto: 'Webcam', preco: 200, quantidade: 4 },
+  { vendedor: 'Jade', produto: 'Mouse', preco: 100, quantidade: 6 },
+  { vendedor: 'Jean', produto: 'Cadeira', preco: 700, quantidade: 1 },
+];
+// Nossa missão: criar uma função resumoPorVendedor(lista) que retorne:
+// [
+//   { vendedor: 'Jean', faturamento: 2800 },
+//   { vendedor: 'Igor', faturamento: 1300 },
+//   { vendedor: 'Jade', faturamento: 1350 }
+// ]
+console.log('EX15 A)  --------------------------------------------------------------------------SOLUÇÃO COM FUNÇÃO + FOR + INCLUDES');
+// console.log('EX15 A)  --------------------------------------------------------------------------SOLUÇÃO COM FUNÇÃO + FOR + INCLUDES');
+function resumoPorVendedor(lista) {
+  let novoArray = [];
+  let vendedoresProcessados = [];
+
+  // 1º LOOP
+  for (let i = 0; i < lista.length; i++) {
+    let nome = lista[i].vendedor;
+    let total = 0;
+
+    // VERIFICANDO SE VENDEDOR JÁ FOI PROCESSADO
+    if (vendedoresProcessados.includes(nome)) {
+    } else {
+      // 2º LOOP
+      for (let j = 0; j < lista.length; j++) {
+        if (nome === lista[j].vendedor) {
+          total += lista[j].preco * lista[j].quantidade;
+        }
+      }
+      novoArray.push(`Vendedor: ${nome}, faturamento: R$${total.toFixed(2)}`);
+      vendedoresProcessados.push(nome);
+    }
+  }
+  return novoArray;
+  // return vendedoresProcessados;
+}
+console.log(resumoPorVendedor(vendas15));
+
+console.log(
+  'EX15 -           B) SOLUÇÃO COM FILTER + MAP + REDUCE  + CRIAR OBJETO-----------------------------------------------------------'
+);
+// console.log('EX15 -           B) SOLUÇÃO COM FILTER + MAP + REDUCE  + CRIAR OBJETO-----------------------------------------------------------');
+const resumoPorVendedor15B = vendas15
+  .filter((p) => p.vendedor)
+  .map((p) => ({ nome: p.vendedor, faturamento: p.preco * p.quantidade }))
+  .reduce((acc, item) => [ ...acc,{ Vendedor:[item.nome], faturamento: (acc[item.nome] ?? 10) + item.faturamento }], {});
+console.log(resumoPorVendedor15B);
