@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EX4_ES Modules</title>
+    <link rel="stylesheet" href="style.css"/>
+  </head>
+<body>
+   <!--                 FORM P/ LOGIN -->
+  <form id="formulario">
+    <div id="mainDIv">
+    
+    <h3>Área de login</h3>
+      <label for="campoUser">Usuário ou email:</label>
+      <input type="text" id="campoUser" />
+
+  <!-- <label for="campoEmail" >Email:</label>
+  <input type="text" id="campoEmail"/>  -->
+    </br>
+  <label for="campoSenha" >Senha:</label>
+  <input type="text" id="campoSenha"/>
+</br>
+</br>
+<label for="enviar"></label>
+<button type="submit" id="enviar">Enviar</button>
+  <div id="resultados"></div>
+    </div>
+    </form>
+    <!--        FORM P/ NOVO USER -->
+<form id="formularioCadastro">
+  <div id="divNovoUser">
+    <label for="novoUser">Caso não tenha cadastro, clique aqui</label>
+    <button type="submit">Enviar</button>
+  </div>
+</form>
+
+
+  
+    <!-- P/ PEGAR SCRIPT C/ ES MODULE ==>type ='module' -->
+    <script type="module" src="index.js"></script>
+
+  </body>
+</html>

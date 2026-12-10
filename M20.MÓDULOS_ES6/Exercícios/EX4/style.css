@@ -1,0 +1,29 @@
+#formulario {
+  border: 2px solid black;
+  width: 60%;
+}
+
+.areaLogin {
+  /* border-top: 100px; */
+  margin-top: 25px;
+  border: 2px solid red;
+}
+
+#msgErroLogin {
+  color: red;
+}
+
+#formularioCadastro {
+  margin: 20px;
+  margin-left: 0px;
+  border: 2px solid black;
+  width: 60%;
+}
+
+#msgErroCadastro {
+  color: red;
+}
+
+#senhasDiferentes {
+  color: red;
+}
